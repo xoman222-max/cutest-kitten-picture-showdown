@@ -63,6 +63,10 @@ def main():
         print("gate fail: %dx%d exceeds %d" % (width, height, MAX_DIM),
               file=sys.stderr)
         sys.exit(1)
+    if data[-2:] != b"\xff\xd9":
+        print("gate fail: JPEG is truncated (missing EOI marker)",
+              file=sys.stderr)
+        sys.exit(1)
     os.makedirs("/output", exist_ok=True)
     with open(OUT, "wb") as f:
         f.write(data)
